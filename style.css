@@ -1,0 +1,200 @@
+/* 1. CONFIGURAÇÕES GERAIS (O "RESET") */
+* {
+    margin: 0;           /* Tira as margens que o navegador coloca sozinho */
+    padding: 0;          /* Tira o preenchimento padrão de botões e listas */
+    box-sizing: border-box; /* Garante que a borda e o padding não aumentem o tamanho total do elemento */
+    font-family: 'Segoe UI', sans-serif; /* Define a fonte (letra) do site */
+}
+
+/* 2. O CORPO DA PÁGINA (A BASE ONDE TUDO FICA) */
+body {
+    width: 100%;         /* Faz o fundo ocupar 100% da largura da tela */
+    height: 100vh;       /* Faz o fundo ocupar 100% da altura da tela (View Height) */
+    display: flex;       /* Ativa o modo flexbox para alinhar as coisas */
+    justify-content: center; /* Centraliza a caixa de login horizontalmente (meio) */
+    align-items: center;     /* Centraliza a caixa de login verticalmente (meio) */
+    
+    /* CONFIGURAÇÃO DA IMAGEM DE FUNDO */
+    background-image: url("fundo.png"); /* PUXA SUA FOTO. Se mudar o nome da foto, mude aqui também! */
+    background-position: center;       /* Centraliza a foto para o desenho principal não sumir */
+    background-size: cover;            /* Faz a foto "esticar" para cobrir a tela toda sem sobrar espaço */
+    background-repeat: no-repeat;      /* Impede que a foto fique se repetindo como um papel de parede antigo */
+}
+
+/* 3. A CAIXA DE LOGIN (O "VIDRO" ESCURO) */
+.login-container {
+    /* COR DE FUNDO: 0,0,0 é preto. 0.6 significa que ela tem 60% de opacidade (é transparente) */
+    background-color: rgba(0, 0, 0, 0.6); 
+    
+    /* EFEITO DE VIDRO: Desfoca o que está atrás da caixa em 12 pixels */
+    backdrop-filter: blur(12px);         
+    -webkit-backdrop-filter: blur(12px); /* Versão para navegadores Safari/iPhone */
+    
+    padding: 50px 40px;      /* Espaço entre os inputs e as bordas da caixa (dentro) */
+    border-radius: 20px;     /* Arredonda as quinas da caixa */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Cria uma borda bem fininha e quase invisível */
+    
+    /* SOMBRA: Faz a caixa parecer que está "flutuando" acima da imagem de fundo */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    
+    width: 100%;             /* Se adapta a telas pequenas (celular) */
+    max-width: 400px;        /* No computador, ela não cresce mais que 400 pixels */
+    text-align: center;      /* Centraliza o título, botão e links */
+}
+
+/* 4. TÍTULO (LOGIN - DYEGO BEATS) */
+h1 {
+    color: #ffffff;          /* Cor branca pura para destacar no fundo escuro */
+    font-size: 32px;         /* Tamanho da letra */
+    font-weight: 800;        /* Deixa a letra bem grossa (negrito pesado) */
+    margin-bottom: 30px;     /* Empurra o campo de usuário para baixo */
+    text-transform: uppercase; /* Deixa tudo em LETRA MAIÚSCULA automaticamente */
+    letter-spacing: 2px;     /* Aumenta o espaço entre as letras para dar estilo */
+    
+    /* SOMBRA NO TEXTO: Cria um contorno preto para a letra não "sumir" nas cores do fundo */
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+/* 5. GRUPO DE ENTRADA (MANTÉM O ÍCONE E A BARRA JUNTOS) */
+.input-group {
+    position: relative;      /* Necessário para o ícone saber que deve ficar dentro desta área */
+    margin-bottom: 15px;     /* Espaço entre a barra de usuário e a de senha */
+}
+
+/* Estilo dos ícones (Bonequinho e Cadeado) */
+.input-group i {
+    position: absolute;      /* Permite colocar o ícone em qualquer lugar dentro da barra */
+    left: 15px;              /* Cola o ícone na esquerda */
+    top: 50%;                /* Move para o meio da altura */
+    transform: translateY(-50%); /* Ajuste fino para ficar exatamente no centro vertical */
+    color: rgba(255, 255, 255, 0.8); /* Cor branca suave para o ícone */
+}
+
+/* 6. AS BARRAS DE TEXTO (INPUTS) */
+input {
+    width: 100%;             /* Faz a barra ocupar toda a largura da caixa */
+    padding: 15px 15px 15px 45px; /* Deixa 45px de espaço na esquerda para não escrever em cima do ícone */
+    
+    /* ESTILO DA BARRA */
+    background: rgba(255, 255, 255, 0.1); /* Barra também é um "vidro" bem transparente */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Borda da barra */
+    border-radius: 10px;     /* Arredonda as barras */
+    color: #ffffff;          /* A letra que o usuário digita sai em BRANCO */
+    font-size: 16px;
+    outline: none;           /* Tira aquela borda azul padrão do navegador ao clicar */
+    transition: 0.3s;        /* Faz as mudanças de cor serem suaves aos olhos */
+}
+
+/* Cor do texto "Usuário" e "Senha" antes de você começar a escrever */
+input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* BRILHO AO CLICAR: Quando o usuário clica na barra para digitar */
+input:focus {
+    border-color: #00d4ff;   /* A borda brilha em azul neon */
+    background: rgba(255, 255, 255, 0.2); /* A barra fica um pouco mais clara */
+}
+
+/* 7. O BOTÃO ENTRAR (CHAMATIVO) */
+button {
+    width: 100%;             /* Botão largo para ser fácil de clicar */
+    padding: 15px;           /* Altura do botão */
+    background: #007bff;     /* Azul sólido (Estilo Beats) */
+    color: #ffffff;          /* Letra do botão em branco */
+    border: none;            /* Tira a borda padrão */
+    border-radius: 10px;     /* Arredonda as quinas igual às barras */
+    font-size: 18px;
+    font-weight: bold;       /* Letra em negrito */
+    text-transform: uppercase;
+    cursor: pointer;         /* Muda a seta do mouse para a "mãozinha" */
+    transition: 0.3s;
+    margin-top: 10px;
+    
+    /* Brilho azul embaixo do botão */
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+}
+
+/* Efeito ao passar o mouse em cima do botão */
+button:hover {
+    background: #0056b3;     /* Escurece o azul */
+    transform: translateY(-2px); /* O botão "sobe" 2 pixels, parece que está flutuando */
+}
+
+/* 8. LINKS DO RODAPÉ (RECUPERAR E CADASTRE-SE) */
+.footer-links {
+    margin-top: 25px;        /* Espaço entre o botão e os links */
+}
+
+.footer-links a {
+    color: #00d4ff;          /* Azul ciano para destacar bem no fundo preto */
+    text-decoration: none;   /* Tira o risco debaixo do link */
+    font-weight: 600;        /* Letra um pouco mais grossinha */
+}
+
+.footer-links p {
+    color: #ffffff;          /* O texto "Não tem conta?" fica em branco simples */
+    font-size: 14px;
+    margin-top: 10px;        /* Distância entre os dois links */
+}
+/* CONTAINER DA HOME: Mais largo para mostrar o conteúdo das músicas */
+.home-container {
+    background-color: rgba(0, 0, 0, 0.7); /* Fundo preto 70% transparente */
+    backdrop-filter: blur(15px);         /* Embaça o fundo de funk atrás */
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;                          /* Ocupa 90% da largura da tela no celular */
+    max-width: 800px;                    /* No PC, não passa de 800px */
+    text-align: center;                  /* Centraliza textos e botões */
+    color: white;                        /* Todas as letras da Home serão brancas */
+}
+
+/* GRADE DE MÚSICAS: Organiza os cards um ao lado do outro */
+.musicas-grid {
+    display: flex;                       /* Ativa o alinhamento flexível */
+    gap: 20px;                           /* Espaço entre um card e outro */
+    justify-content: center;             /* Centraliza os cards na tela */
+    margin: 30px 0;                      /* Espaço em cima e embaixo da grade */
+    flex-wrap: wrap;                     /* Se não couber na linha, pula para baixo */
+}
+
+/* CARD DE CADA MÚSICA: O quadrinho individual */
+.card-musica {
+    background: rgba(255, 255, 255, 0.1); /* Fundo cinza bem clarinho e transparente */
+    padding: 15px;
+    border-radius: 10px;
+    width: 180px;                        /* Largura fixa de cada card */
+}
+
+/* IMAGEM DENTRO DO CARD */
+.card-musica img {
+    width: 100%;                         /* A imagem ocupa toda a largura do card */
+    border-radius: 8px;                  /* Arredonda as pontas da foto */
+    margin-bottom: 10px;                 /* Espaço entre a foto e o nome da música */
+}
+
+/* BOTÃO DE SAIR: Estilizado em vermelho para destacar */
+.btn-sair {
+    background: #ff4b4b !important;      /* Força a cor vermelha */
+    max-width: 200px;                    /* Não deixa o botão de sair ficar gigante */
+    margin-top: 20px;
+}
+
+.controles-player {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.btn-ctrl {
+    width: 60px !important; /* Botões menores para as setas */
+    background: rgba(255, 255, 255, 0.2) !important;
+}
+
+.btn-pause {
+    min-width: 150px;
+    background: #00d4ff !important;
+    color: #000 !important;
+}

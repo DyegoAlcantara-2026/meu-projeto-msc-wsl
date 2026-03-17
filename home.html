@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Home - Dyego Beats</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="home-container">
+        <header>
+            <h1>Dyego Beats</h1>
+            <p id="boasVindas">Carregando...</p>
+        </header>
+
+        <div class="controles-player">
+    <button onclick="anteriorMusica()" class="btn-ctrl">⏮️</button>
+    
+    <button onclick="alternarPlayPause()" class="btn-pause">⏸️ PAUSAR</button>
+    
+    <button onclick="proximaMusica()" class="btn-ctrl">⏭️</button>
+</div>
+
+        <main class="musicas-grid">
+            <div class="card-musica">
+                <img src="fundo.png" alt="Capa">
+                <p>Batida Pesada 01</p>
+                <button onclick="tocarMusica('Batida1.mp3')">OUVIR</button>
+            </div>
+
+            <div class="card-musica">
+                <img src="fundo.png" alt="Capa">
+                <p>Mega Funk 02</p>
+                <button onclick="tocarMusica('Batida2.mp3')">OUVIR</button>
+            </div>
+        </main>
+
+        <audio id="playerAudio"></audio>
+
+        <button onclick="sair()" class="btn-sair">Sair do Site</button>
+    </div>
+</body>
+</html>
